@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App360 - Videos e QR</title>
+  <link rel="stylesheet" href="/ui/styles.css">
+</head>
+<body>
+  <main class="layout">
+    <section class="card">
+      <h2>Videos do evento</h2>
+      <p class="hint">Selecione um video para gerar o QR Code de download.</p>
+      <div class="row">
+        <button class="btn" id="refreshBtn">Atualizar lista</button>
+        <button class="btn ghost" id="latestBtn">Selecionar mais recente</button>
+        <label class="checkbox-inline">
+          <input type="checkbox" id="recentOnly" checked /> Ultimos 10 minutos
+        </label>
+      </div>
+      <div class="media-grid">
+        <div class="media-list" id="mediaList">Carregando...</div>
+        <div class="media-qr" id="qrPanel">
+          <div class="qr-box" id="qrBox">Selecione um video</div>
+          <div class="hint" id="qrHint">O convidado escaneia e baixa direto.</div>
+          <button class="btn ghost" id="reprocessBtn" disabled>Reprocessar selecionado</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="/ui/galeria.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App360 - Exibicao Retrato</title>
+  <link rel="stylesheet" href="/ui/styles.css">
+</head>
+<body>
+  <main class="layout">
+    <section class="card portrait">
+      <h2>Exibicao Retrato</h2>
+      <div class="portrait-frame">
+        <video class="portrait-video" id="portraitVideo" autoplay muted playsinline></video>
+        <div class="portrait-status" id="portraitStatus">Carregando...</div>
+      </div>
+      <div class="row">
+        <button class="btn" id="prevBtn">Anterior</button>
+        <button class="btn" id="nextBtn">Proximo</button>
+      </div>
+    </section>
+  </main>
+  <script src="/ui/portrait.js"></script>
+</body>
+</html>

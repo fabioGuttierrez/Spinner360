@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App360 - Eventos</title>
+  <link rel="stylesheet" href="/ui/styles.css">
+</head>
+<body>
+  <main class="layout">
+    <header class="top">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div class="brand-title">Eventos</div>
+      </div>
+      <a class="btn ghost" href="/">Voltar</a>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Novo evento</h2>
+        <form id="eventForm" class="stack" enctype="multipart/form-data">
+          <div class="row">
+            <label class="field">
+              <span>Nome do evento</span>
+              <input class="input" name="name" placeholder="Ex: Evento 360" required />
+              <span class="tip">Obrigatorio.</span>
+            </label>
+            <label class="field">
+              <span>Tempo total (s)</span>
+              <input class="input" name="duration_seconds" type="number" value="9" />
+              <span class="tip">Ex: 9.</span>
+            </label>
+            <label class="field">
+              <span>Contagem regressiva (s)</span>
+              <input class="input" name="countdown_seconds" type="number" value="3" />
+              <span class="tip">Ex: 3.</span>
+            </label>
+          </div>
+
+          <div class="row section">
+            <label class="field">
+              <span>Tempo normal (s)</span>
+              <input class="input" name="normal_seconds" type="number" value="4" />
+              <span class="tip">Ex: 4.</span>
+            </label>
+            <label class="field">
+              <span>Tempo slow (s)</span>
+              <input class="input" name="slow_seconds" type="number" value="5" />
+              <span class="tip">Ex: 5.</span>
+            </label>
+            <label class="field">
+              <span>FPS</span>
+              <input class="input" name="fps" type="number" value="30" />
+              <span class="tip">24-30 normal; 60/120/240 slow.</span>
+            </label>
+          </div>
+
+          <div class="row section compact">
+            <label class="field">
+              <span>Qualidade</span>
+              <input class="input" name="quality" value="1080" />
+              <span class="tip">Ex: 1080.</span>
+            </label>
+            <label class="field checkbox">
+              <span>Boomerang</span>
+              <input type="checkbox" name="boomerang" />
+            </label>
+          </div>
+
+          <div class="row section">
+            <label class="field">
+              <span>Moldura PNG</span>
+              <input type="file" name="frame" accept="image/png" />
+              <span class="tip">1080x1920 recomendado.</span>
+            </label>
+            <label class="field">
+              <span>Musica MP3</span>
+              <input type="file" name="music" accept="audio/mpeg" />
+              <span class="tip">Opcional.</span>
+            </label>
+          </div>
+          <button class="btn primary" type="submit">Salvar evento</button>
+          <button class="btn ghost" type="button" id="cancelEdit">Cancelar edicao</button>
+          <div class="hint" id="eventHint">Preencha os campos e salve.</div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Eventos cadastrados</h2>
+        <div class="stream" id="eventsList">Carregando...</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/ui/events.js"></script>
+</body>
+</html>

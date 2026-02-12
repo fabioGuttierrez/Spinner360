@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App360 - Painel GoPro</title>
+  <link rel="stylesheet" href="/ui/styles.css">
+</head>
+<body>
+  <main class="layout">
+    <header class="top">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div class="brand-title">App360</div>
+      </div>
+      <div class="status" id="goproStatus">GoPro: desconhecido</div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Eventos</h2>
+        <p class="hint">Criar e editar eventos.</p>
+        <div class="row">
+          <a class="btn" href="/ui/events.html">Abrir eventos</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Videos e QR</h2>
+        <p class="hint">Lista de videos com QR para download.</p>
+        <div class="row">
+          <a class="btn" href="/ui/galeria.html">Abrir galeria</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Conexao GoPro</h2>
+        <ol class="steps">
+          <li>Scan</li>
+          <li>Selecionar</li>
+          <li>Salvar</li>
+          <li>Validar</li>
+        </ol>
+        <div class="row">
+          <button class="btn" id="scanBtn">Scan</button>
+          <select class="input" id="deviceList"></select>
+        </div>
+        <div class="row">
+          <input class="input" id="ssid" placeholder="SSID" />
+          <input class="input" id="password" placeholder="Senha" type="password" />
+        </div>
+        <div class="row">
+          <button class="btn primary" id="connectBtn">Conectar</button>
+          <button class="btn" id="wifiBtn">Conectar Wi-Fi</button>
+          <button class="btn ghost" id="validateBtn">Validar</button>
+        </div>
+        <div class="hint" id="connectHint">Aguardando acao.</div>
+      </div>
+
+      <div class="card">
+        <h2>Gravacao</h2>
+        <div class="row">
+          <button class="btn success" id="startBtn">Start</button>
+          <button class="btn danger" id="stopBtn">Stop</button>
+        </div>
+        <div class="meter">
+          <div class="meter-fill" id="recordMeter"></div>
+        </div>
+        <div class="hint" id="recordHint">Parado.</div>
+        <div class="hint" id="mediaHint">Video: aguardando.</div>
+      </div>
+
+      <div class="card">
+        <h2>Status em tempo real</h2>
+        <div class="stream" id="streamBox">Conectando...</div>
+        <div class="row">
+          <button class="btn ghost" id="reconnectStream">Reconectar stream</button>
+        </div>
+      </div>
+
+      <div class="card portrait">
+        <h2>Exibicao retrato</h2>
+        <div class="portrait-frame">
+          <div class="portrait-video">Loop de videos do evento</div>
+          <div class="portrait-status">Carregando...</div>
+        </div>
+        <div class="row">
+          <button class="btn" id="openPortrait">Abrir tela</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/ui/gopro.js"></script>
+</body>
+</html>
